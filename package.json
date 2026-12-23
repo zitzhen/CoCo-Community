@@ -16,7 +16,7 @@
     "jose": "^6.1.2",
     "marked": "^16.3.0",
     "nuxt": "^4.6.4",
-    "sanitize-html": "^2.18.1",
+    "sanitize-html": "^2.18.2",
     "vue": "^3.5.0"
   },
   "devDependencies": {
