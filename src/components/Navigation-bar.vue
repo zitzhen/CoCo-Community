@@ -44,6 +44,16 @@
           <kbd class="kbd search-trigger-kbd">⌃K</kbd>
         </button>
 
+        <button
+          type="button"
+          class="btn btn-icon btn-ghost theme-toggle"
+          @click="toggleTheme"
+          :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'"
+          :title="isDark ? '切换到浅色模式' : '切换到深色模式'"
+        >
+          <i :class="isDark ? 'fas fa-sun' : 'fas fa-moon'" aria-hidden="true"></i>
+        </button>
+
         <a
           class="btn btn-icon btn-ghost"
           href="https://github.com/zitzhen/CoCo-Community"
@@ -150,6 +160,29 @@ function gome() {
   router.push('/me')
 }
 
+// -------- 主题切换（浅色 / 深色，默认跟随系统） --------
+const isDark = ref(false)
+
+function syncThemeState() {
+  const explicit = document.documentElement.getAttribute('data-theme')
+  if (explicit === 'dark') {
+    isDark.value = true
+  } else if (explicit === 'light') {
+    isDark.value = false
+  } else {
+    isDark.value = window.matchMedia('(prefers-color-scheme: dark)').matches
+  }
+}
+
+function toggleTheme() {
+  const next = isDark.value ? 'light' : 'dark'
+  document.documentElement.setAttribute('data-theme', next)
+  try {
+    localStorage.setItem('zit-theme', next)
+  } catch {}
+  isDark.value = next === 'dark'
+}
+
 // -------- 移动端菜单 --------
 const mobileOpen = ref(false)
 
@@ -161,7 +194,18 @@ function onKeydown(event) {
   if (event.key === 'Escape' && mobileOpen.value) mobileOpen.value = false
 }
 
+let themeMediaQuery = null
+
+function onSystemThemeChange() {
+  if (!document.documentElement.getAttribute('data-theme')) {
+    syncThemeState()
+  }
+}
+
 onMounted(() => {
+  syncThemeState()
+  themeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+  themeMediaQuery.addEventListener?.('change', onSystemThemeChange)
   document.addEventListener('keydown', onKeydown)
 
   const domain = window.location.hostname
@@ -190,6 +234,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  themeMediaQuery?.removeEventListener?.('change', onSystemThemeChange)
   document.removeEventListener('keydown', onKeydown)
 })
 

@@ -2,9 +2,10 @@
   <article class="resource-card">
     <div class="resource-card-top">
       <span class="resource-card-icon" aria-hidden="true">
-        <i aria-hidden="true" class="fas fa-file-code"></i>
+        <span v-if="indexLabel" class="resource-card-index">{{ indexLabel }}</span>
+        <i v-else aria-hidden="true" class="fas fa-file-code"></i>
       </span>
-      <span class="pill">JSX</span>
+      <span class="pill resource-card-pill">JSX</span>
     </div>
 
     <NuxtLink :to="detailUrl" class="resource-card-name-link">
@@ -55,7 +56,12 @@ const props = defineProps({
   downloads: { type: Number, default: 0 },
   likes: { type: Number, default: 0 },
   Pageviews: { type: Number, default: 0 },
+  index: { type: Number, default: 0 },
 })
+
+const indexLabel = computed(() =>
+  props.index > 0 ? String(props.index).padStart(2, '0') : ''
+)
 
 function formatNumber(value) {
   const number = Number(value) || 0
