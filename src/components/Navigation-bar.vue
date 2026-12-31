@@ -3,16 +3,8 @@
     <div class="site-header-inner page-container">
       <!-- 左：品牌 -->
       <NuxtLink to="/" class="brand" aria-label="ZIT-CoCo-Community 首页">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M8.5 7L4 12l4.5 5M15.5 7L20 12l-4.5 5M13.5 5l-3 14"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+        <span class="brand-mark">
+          <img src="/images/logo.png" alt="ZIT-CoCo-Community Logo" class="brand-logo" />
         </span>
         <span class="brand-name">ZIT<span class="brand-name-accent">-CoCo-Community</span></span>
       </NuxtLink>

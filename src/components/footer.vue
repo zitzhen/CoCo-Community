@@ -5,7 +5,8 @@
         <!-- 品牌简介 -->
         <div class="footer-brand">
           <div class="footer-brand-name">
-            <span class="footer-brand-zit">ZIT</span><span>-CoCo-Community</span>
+            <img src="/images/logo.png" alt="ZIT-CoCo-Community Logo" class="footer-brand-logo" />
+            <span><span class="footer-brand-zit">ZIT</span>-CoCo-Community</span>
           </div>
           <p class="footer-brand-desc">
             面向开发者的开源资源与工具社区，浏览、搜索、下载控件并获取源码。

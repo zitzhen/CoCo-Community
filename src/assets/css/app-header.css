@@ -34,16 +34,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 0;
-  background-color: var(--accent-cinnabar);
-  color: #faf8f3;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
 }
 
-.brand-mark svg {
-  width: 17px;
-  height: 17px;
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .brand-name {
