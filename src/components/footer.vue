@@ -49,7 +49,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2025 ZIT-CoCo-Community</span>
+        <span>&copy; 2025–2027 ZIT-CoCo-Community</span>
       </div>
     </div>
   </footer>

@@ -1,5 +1,5 @@
 /* ============================================================
-   Resource Card
+   Resource Card — Swiss Editorial Hairline Cell (Light & Dark)
    ============================================================ */
 
 .resource-card {
@@ -8,11 +8,17 @@
   height: 100%;
   padding: var(--space-5);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background-color: var(--card);
+  transition: background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
 }
 
-/* ---------- 顶部：图标 + 类型 ---------- */
+.resource-card:hover {
+  background-color: var(--card-hover);
+}
+
+/* ---------- 顶部：序号/图标 + 类型 ---------- */
 .resource-card-top {
   display: flex;
   align-items: center;
@@ -23,13 +29,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background-color: var(--muted-background);
-  color: var(--primary);
-  font-size: 15px;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--foreground);
+  font-size: 13px;
+}
+
+.resource-card-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.resource-card-pill {
+  border-color: var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 /* ---------- 名称（最高权重） ---------- */
@@ -49,13 +70,13 @@
   overflow: hidden;
   font-size: 17px;
   font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: 0.1px;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
   transition: color var(--duration-fast) var(--ease);
 }
 
 .resource-card-name-link:hover .resource-card-name {
-  color: var(--primary);
+  color: var(--accent-cinnabar);
 }
 
 /* ---------- 作者（次级） ---------- */
@@ -69,18 +90,22 @@
 }
 
 .resource-card-author:hover {
-  color: var(--primary);
+  color: var(--foreground);
   text-decoration: none;
 }
 
-/* ---------- 统计（再次级） ---------- */
+/* ---------- 统计（等宽数字对齐） ---------- */
 .resource-card-stats {
   display: flex;
   align-items: center;
   gap: var(--space-4);
   margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
   color: var(--muted);
+  font-family: var(--font-mono);
   font-size: var(--font-caption);
+  font-variant-numeric: tabular-nums;
 }
 
 .resource-card-stats li {
@@ -99,7 +124,7 @@
   align-items: center;
   gap: var(--space-2);
   margin-top: auto;
-  padding-top: var(--space-5);
+  padding-top: var(--space-4);
 }
 
 .resource-card-detail {

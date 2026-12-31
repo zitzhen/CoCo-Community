@@ -1,11 +1,11 @@
 /* ============================================================
-   Site Footer
+   Site Footer — Swiss Editorial (Light & Dark)
    ============================================================ */
 
 .site-footer {
   margin-top: var(--space-8);
-  border-top: 1px solid var(--border);
-  background-color: var(--card);
+  border-top: 1px solid var(--border-strong);
+  background-color: var(--background);
 }
 
 .site-footer-inner {
@@ -24,13 +24,11 @@
   font-size: 15px;
   font-weight: 700;
   color: var(--foreground);
+  letter-spacing: -0.01em;
 }
 
 .footer-brand-zit {
-  background: linear-gradient(90deg, var(--primary), var(--accent-purple));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-cinnabar);
 }
 
 .footer-brand-desc {
@@ -45,8 +43,11 @@
 .footer-col-title {
   margin-bottom: var(--space-4);
   color: var(--foreground);
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .footer-col li + li {
@@ -60,7 +61,7 @@
 }
 
 .footer-col a:hover {
-  color: var(--primary);
+  color: var(--accent-cinnabar);
   text-decoration: none;
 }
 
@@ -70,6 +71,7 @@
   padding-top: var(--space-5);
   border-top: 1px solid var(--border);
   color: var(--muted);
+  font-family: var(--font-mono);
   font-size: var(--font-caption);
 }
 

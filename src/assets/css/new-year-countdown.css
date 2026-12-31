@@ -1,0 +1,376 @@
+/* ============================================================
+   2027 New Year Countdown — Swiss Editorial (Light & Dark)
+   ============================================================ */
+
+.ny-section {
+  padding-top: var(--space-5);
+}
+
+/* ---------- 收起态轻胶囊 ---------- */
+.ny-capsule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 10px var(--space-4);
+  border: 1px solid var(--border-strong);
+  background-color: var(--card);
+  font-size: var(--font-small);
+}
+
+.ny-capsule-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.ny-capsule-tag {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--accent-cinnabar);
+}
+
+.ny-capsule-sep {
+  color: var(--border);
+}
+
+.ny-capsule-label {
+  color: var(--muted);
+}
+
+.ny-capsule-time {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+
+.ny-toggle-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  color: var(--foreground);
+  font-size: var(--font-caption);
+  font-weight: 500;
+  transition: border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.ny-toggle-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--accent-cinnabar);
+}
+
+/* ---------- 展开态建筑边框舞台 ---------- */
+.ny-stage {
+  position: relative;
+  border: 1px solid var(--border-strong);
+  background-color: var(--card);
+  overflow: hidden;
+}
+
+.ny-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ny-collapse-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 4;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  color: var(--muted);
+  font-size: 11px;
+  transition: border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.ny-collapse-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}
+
+/* ---------- 上半部：纪年与祝词 ---------- */
+.ny-banner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: 30px 36px 28px;
+  border-bottom: 1px solid var(--border-strong);
+  background-color: var(--card);
+}
+
+.ny-banner-copy {
+  max-width: 680px;
+}
+
+.ny-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.ny-kicker-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-cinnabar);
+}
+
+.ny-headline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  line-height: 1.1;
+}
+
+.ny-year {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 5vw, 58px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--foreground);
+}
+
+.ny-title-cn {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-cinnabar);
+}
+
+.ny-blessing {
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: var(--font-body);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* 朱红方印 */
+.ny-seal {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  place-items: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  padding: 5px;
+  border: 2px solid var(--accent-cinnabar);
+  background-color: var(--accent-cinnabar);
+  color: #faf8f3;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+  user-select: none;
+}
+
+/* ---------- 下半部：倒计时矩阵 ---------- */
+.ny-dock {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  padding: 22px 36px 24px;
+  background-color: var(--background);
+}
+
+.ny-dock-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ny-dock-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.ny-dock-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--accent-cinnabar);
+}
+
+.ny-dock-sub {
+  font-size: var(--font-small);
+  color: var(--muted);
+}
+
+.ny-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.ny-progress-track {
+  width: 210px;
+  height: 4px;
+  background-color: var(--border);
+  overflow: hidden;
+}
+
+.ny-progress-fill {
+  height: 100%;
+  background-color: var(--accent-cinnabar);
+  transition: width 0.5s var(--ease);
+}
+
+.ny-progress-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4 位倒计时格 */
+.ny-clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ny-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  padding: 11px 10px 9px;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  transition: border-color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+
+.ny-digits {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+  letter-spacing: -0.02em;
+}
+
+.ny-unit.is-seconds .ny-digits {
+  color: var(--accent-cinnabar);
+}
+
+.ny-unit-label {
+  margin-top: 4px;
+  font-size: var(--font-caption);
+  color: var(--muted);
+}
+
+.ny-colon {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: -16px;
+}
+
+/* 冲刺 10 秒 */
+.ny-stage.is-sprint .ny-unit.is-seconds {
+  border-color: var(--accent-cinnabar);
+  transform: scale(1.05);
+}
+
+/* 零点庆祝 */
+.ny-celebrate {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.ny-celebrate-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border: 1px solid var(--accent-cinnabar);
+  background-color: var(--card);
+  color: var(--accent-cinnabar);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ny-replay-btn {
+  height: 40px;
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 860px) {
+  .ny-banner {
+    padding: 24px 22px;
+  }
+
+  .ny-dock {
+    padding: 20px 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ny-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: 22px 18px;
+  }
+
+  .ny-seal {
+    width: 52px;
+    height: 52px;
+    font-size: 15px;
+  }
+
+  .ny-dock {
+    padding: 18px;
+  }
+
+  .ny-unit {
+    min-width: 60px;
+    padding: 9px 6px 8px;
+  }
+
+  .ny-digits {
+    font-size: 23px;
+  }
+
+  .ny-colon {
+    font-size: 17px;
+  }
+
+  .ny-progress-track {
+    width: 150px;
+  }
+}

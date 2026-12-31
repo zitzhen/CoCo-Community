@@ -1,5 +1,10 @@
 <template>
   <div class="home-page">
+    <!-- 2027 跨年倒计时 -->
+    <div class="page-container">
+      <NewYearCountdown />
+    </div>
+
     <!-- 1024 节日横幅 -->
     <div class="page-container">
       <section v-if="a1024Banner" class="banner-1024" aria-label="1024 程序员节">
@@ -91,9 +96,10 @@
         <!-- 网格 -->
         <div v-else-if="filteredFiles.length" class="resource-grid">
           <ResourceCard
-            v-for="file in filteredFiles"
+            v-for="(file, idx) in filteredFiles"
             :key="file.name"
             v-bind="file"
+            :index="idx + 1"
           />
         </div>
 
@@ -111,6 +117,7 @@
 </template>
 
 <script setup>
+import NewYearCountdown from '@/components/NewYearCountdown.vue'
 import ResourceCard from '@/components/ResourceCard.vue'
 import {
   buildCategories,

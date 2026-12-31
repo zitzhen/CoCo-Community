@@ -1,43 +1,48 @@
 /* ============================================================
-   ZIT-CoCo-Community Design Tokens
-   浅色为默认（:root）；深色跟随系统；预留 [data-theme] 覆盖
+   ZIT-CoCo-Community Design Tokens — Swiss Editorial (Warm Paper & Cinnabar)
+   浅色为默认（:root）；深色跟随系统；支持 [data-theme="light"|"dark"] 显式覆盖
    ============================================================ */
 
 :root {
   color-scheme: light;
 
-  /* ---------- 颜色：表面与文字 ---------- */
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --muted: #64748b;
-  --muted-foreground: #64748b;
-  --muted-background: #f1f5f9;
-  --border: #e2e8f0;
-  --input: #cbd5e1;
-  --overlay: rgba(15, 23, 42, 0.45);
+  /* ---------- 颜色：暖纸表面与墨色文字 ---------- */
+  --background: #f4f1ea;
+  --foreground: #141413;
+  --card: #faf8f3;
+  --card-hover: #ffffff;
+  --card-foreground: #141413;
+  --muted: #5a574f;
+  --muted-foreground: #5a574f;
+  --muted-background: #eae5da;
+  --border: #d5cfc2;
+  --border-strong: #141413;
+  --input: #bdb6a7;
+  --overlay: rgba(20, 20, 19, 0.52);
 
-  /* ---------- 颜色：品牌 ---------- */
-  --primary: #1976d2;
-  --primary-hover: #1565c0;
-  --primary-active: #0d47a1;
-  --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-hover: #e2e8f0;
-  --secondary-foreground: #0f172a;
-  --accent-cyan: #06b6d4;
-  --accent-purple: #8b5cf6;
-  --ring: rgba(25, 118, 210, 0.35);
+  /* ---------- 颜色：品牌与朱印强调 ---------- */
+  --primary: #141413;
+  --primary-hover: #2d2c29;
+  --primary-active: #000000;
+  --primary-foreground: #faf8f3;
+  --secondary: #eae5da;
+  --secondary-hover: #dfd9cb;
+  --secondary-foreground: #141413;
+  --accent-cinnabar: #c8281e;
+  --accent-cinnabar-hover: #a91f17;
+  --accent-cinnabar-soft: rgba(200, 40, 30, 0.08);
+  --accent-cyan: #c8281e;
+  --accent-purple: #141413;
+  --ring: rgba(200, 40, 30, 0.28);
 
   /* ---------- 代码（代码块两套主题均为深色） ---------- */
-  --code-background: #0f1115;
-  --code-foreground: #e6edf3;
-  --code-header: #181b21;
-  --code-border: #2a2f38;
-  --code-muted: #8b949e;
-  --inline-code-background: rgba(25, 118, 210, 0.1);
-  --inline-code-foreground: #1d4ed8;
+  --code-background: #141413;
+  --code-foreground: #ece8df;
+  --code-header: #1c1b19;
+  --code-border: #2f2e2a;
+  --code-muted: #9e998e;
+  --inline-code-background: rgba(200, 40, 30, 0.09);
+  --inline-code-foreground: #a91f17;
 
   /* ---------- 间距阶梯 ---------- */
   --space-1: 4px;
@@ -49,20 +54,20 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* ---------- 圆角 ---------- */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-full: 9999px;
+  /* ---------- 圆角（瑞士编辑风：0px 建筑网格秩序） ---------- */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
 
-  /* ---------- 阴影（克制使用） ---------- */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+  /* ---------- 阴影（卡片零阴影，仅浮层克制使用） ---------- */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 12px 32px rgba(20, 20, 19, 0.14);
 
   /* ---------- 字体尺寸阶梯 ---------- */
-  --font-display: 2.5rem; /* 40 */
+  --font-display: 2.625rem; /* 42 */
   --font-h1: 1.875rem; /* 30 */
   --font-h2: 1.5rem; /* 24 */
   --font-h3: 1.1875rem; /* 19 */
@@ -71,21 +76,21 @@
   --font-caption: 0.75rem; /* 12 */
 
   /* ---------- 字体族 ---------- */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-    sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-    "Liberation Mono", monospace;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+    Consolas, "Liberation Mono", monospace;
 
   /* ---------- 布局 ---------- */
   --container-width: 1200px;
-  --header-height: 60px;
+  --header-height: 62px;
 
   /* ---------- 动效 ---------- */
   --duration-fast: 150ms;
-  --duration-normal: 200ms;
-  --duration-slow: 250ms;
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-normal: 220ms;
+  --duration-slow: 280ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ============================================================
@@ -95,67 +100,81 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --background: #0f1115;
-    --foreground: #e6eaf2;
-    --card: #181b21;
-    --card-foreground: #e6eaf2;
-    --muted: #939ba9;
-    --muted-foreground: #939ba9;
-    --muted-background: #1f242d;
-    --border: #262b33;
-    --input: #333945;
-    --overlay: rgba(2, 4, 9, 0.6);
+    --background: #141413;
+    --foreground: #ece8df;
+    --card: #1b1a18;
+    --card-hover: #23221f;
+    --card-foreground: #ece8df;
+    --muted: #9e998e;
+    --muted-foreground: #9e998e;
+    --muted-background: #23221f;
+    --border: #2f2e2a;
+    --border-strong: #ece8df;
+    --input: #44423c;
+    --overlay: rgba(8, 8, 7, 0.72);
 
-    --primary: #42a5f5;
-    --primary-hover: #64b5f6;
-    --primary-active: #90caf9;
-    --primary-foreground: #0b1220;
-    --secondary: #1f242d;
-    --secondary-hover: #2a303b;
-    --secondary-foreground: #e6eaf2;
-    --ring: rgba(66, 165, 245, 0.35);
+    --primary: #ece8df;
+    --primary-hover: #ffffff;
+    --primary-active: #d5cfc2;
+    --primary-foreground: #141413;
+    --secondary: #23221f;
+    --secondary-hover: #2e2c28;
+    --secondary-foreground: #ece8df;
+    --accent-cinnabar: #e5483f;
+    --accent-cinnabar-hover: #f25e55;
+    --accent-cinnabar-soft: rgba(229, 72, 63, 0.14);
+    --accent-cyan: #e5483f;
+    --accent-purple: #ece8df;
+    --ring: rgba(229, 72, 63, 0.35);
 
-    --inline-code-background: rgba(66, 165, 245, 0.16);
-    --inline-code-foreground: #90caf9;
+    --inline-code-background: rgba(229, 72, 63, 0.16);
+    --inline-code-foreground: #f27b74;
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
-    --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.5);
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
   }
 }
 
 /* ============================================================
-   预留：显式主题覆盖（未来 Header 切换器使用）
+   显式主题覆盖（Header 切换器使用）
    ============================================================ */
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #0f1115;
-  --foreground: #e6eaf2;
-  --card: #181b21;
-  --card-foreground: #e6eaf2;
-  --muted: #939ba9;
-  --muted-foreground: #939ba9;
-  --muted-background: #1f242d;
-  --border: #262b33;
-  --input: #333945;
-  --overlay: rgba(2, 4, 9, 0.6);
+  --background: #141413;
+  --foreground: #ece8df;
+  --card: #1b1a18;
+  --card-hover: #23221f;
+  --card-foreground: #ece8df;
+  --muted: #9e998e;
+  --muted-foreground: #9e998e;
+  --muted-background: #23221f;
+  --border: #2f2e2a;
+  --border-strong: #ece8df;
+  --input: #44423c;
+  --overlay: rgba(8, 8, 7, 0.72);
 
-  --primary: #42a5f5;
-  --primary-hover: #64b5f6;
-  --primary-active: #90caf9;
-  --primary-foreground: #0b1220;
-  --secondary: #1f242d;
-  --secondary-hover: #2a303b;
-  --secondary-foreground: #e6eaf2;
-  --ring: rgba(66, 165, 245, 0.35);
+  --primary: #ece8df;
+  --primary-hover: #ffffff;
+  --primary-active: #d5cfc2;
+  --primary-foreground: #141413;
+  --secondary: #23221f;
+  --secondary-hover: #2e2c28;
+  --secondary-foreground: #ece8df;
+  --accent-cinnabar: #e5483f;
+  --accent-cinnabar-hover: #f25e55;
+  --accent-cinnabar-soft: rgba(229, 72, 63, 0.14);
+  --accent-cyan: #e5483f;
+  --accent-purple: #ece8df;
+  --ring: rgba(229, 72, 63, 0.35);
 
-  --inline-code-background: rgba(66, 165, 245, 0.16);
-  --inline-code-foreground: #90caf9;
+  --inline-code-background: rgba(229, 72, 63, 0.16);
+  --inline-code-foreground: #f27b74;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.5);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
 }
 
 :root[data-theme="light"] {
